@@ -746,13 +746,34 @@ public class TicketServlet extends HttpServlet {
     }
 
     private boolean canAccess(Map<String, Object> user, Map<String, Object> ticket) {
-        if (AuthFilter.isAdmin(user)) return true;
-        int uid = AuthFilter.getUserId(user);
-        int reqId = (Integer) ticket.get("requesterId");
-        if (AuthFilter.isTechnician(user)) {
-            return Integer.valueOf(uid).equals(ticket.get("assigneeId")) || reqId == uid;
+        if (user == null || ticket == null) {
+            return false;
         }
-        return reqId == uid;
+
+        if (AuthFilter.isAdmin(user)) {
+            return true;
+        }
+
+        int userId = AuthFilter.getUserId(user);
+        Object requesterValue = ticket.get("requesterId");
+        Object assigneeValue = ticket.get("assigneeId");
+
+        if (!(requesterValue instanceof Number)) {
+            return false;
+        }
+
+        int requesterId = ((Number) requesterValue).intValue();
+        boolean isRequester = userId == requesterId;
+
+        String role = AuthFilter.getUserRole(user);
+        boolean isAgentOrTechnician = "AGENT".equalsIgnoreCase(role)
+                || "TECHNICIAN".equalsIgnoreCase(role);
+
+        boolean isAssignedAgent = isAgentOrTechnician
+                && assigneeValue instanceof Number
+                && userId == ((Number) assigneeValue).intValue();
+
+        return isRequester || isAssignedAgent;
     }
 
     private Map<String, Object> mapTicket(ResultSet rs) throws SQLException {
