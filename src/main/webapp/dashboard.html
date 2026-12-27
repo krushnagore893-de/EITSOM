@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-body">
+        <div class="toolbar">
+          <span style="color:var(--text-secondary);font-size:13.5px;">Operational overview synced live from MySQL via JDBC.</span>
+          <div class="filters-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">Refresh</button>
+            <a href="tickets.html?create=1" class="btn btn-primary btn-sm">+ New Ticket</a>
+          </div>
+        </div>
+
+        <div id="dashboard-kpis" class="kpi-grid"></div>
+
+        <div class="grid-dashboard-top">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Tickets by Status</h3><span class="badge blue">Live</span></div>
+            <div class="card-body" id="chart-status"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">SLA Compliance Rate</h3><span class="badge green" id="mttr-badge">Avg 0h MTTR</span></div>
+            <div class="card-body" id="sla-summary" style="display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:16px;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Breakdown by Priority</h3></div>
+            <div class="card-body" id="chart-priority"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Breakdown by Category</h3></div>
+            <div class="card-body" id="chart-category"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">7-Day Ticket Trend</h3>
+            <span class="badge blue">Live</span>
+          </div>
+          <div class="card-body" id="chart-trend"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Recently Updated Tickets</h3>
+            <a href="tickets.html" class="btn btn-ghost btn-sm">View All &rarr;</a>
+          </div>
+          <div class="table-wrap" id="recent-tickets-wrap">
+            <div class="spinner-center"><div class="spinner"></div> Loading dashboard...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

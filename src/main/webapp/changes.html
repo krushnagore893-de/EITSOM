@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Change Requests — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-body">
+        <div class="toolbar">
+          <form class="filters-row" id="change-filter-form" style="flex:1;">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="input" id="filter-search" placeholder="Search CHG number or title..." />
+            </div>
+            <select class="select inline" id="filter-status">
+              <option value="ALL">All Statuses</option>
+              <option value="DRAFT">Draft</option>
+              <option value="PENDING_APPROVAL">Pending Approval</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+              <option value="IMPLEMENTED">Implemented</option>
+              <option value="ROLLED_BACK">Rolled Back</option>
+            </select>
+            <select class="select inline" id="filter-risk">
+              <option value="ALL">All Risk Levels</option>
+              <option value="LOW">Low</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HIGH">High</option>
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+          </form>
+          <button type="button" class="btn btn-primary" id="btn-new-change">+ Submit RFC</button>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap" id="changes-table-wrap">
+            <div class="spinner-center"><div class="spinner"></div> Loading change requests...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/changes.js"></script>
+</body>
+</html>

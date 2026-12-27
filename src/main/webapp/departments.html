@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Departments — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-body">
+        <div class="toolbar">
+          <span style="color:var(--text-secondary);font-size:13.5px;">Manage enterprise departments, leads, headcount, and asset ownership.</span>
+          <button type="button" class="btn btn-primary hidden" id="btn-new-dept">+ Add Department</button>
+        </div>
+        <div id="dept-grid" class="grid-3">
+          <div class="spinner-center"><div class="spinner"></div> Loading departments...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/departments.js"></script>
+</body>
+</html>

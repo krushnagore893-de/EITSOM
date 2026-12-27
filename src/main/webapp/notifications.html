@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-body">
+        <div class="toolbar">
+          <div class="filters-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-tab-all">All Notifications</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-tab-unread">Unread (0)</button>
+          </div>
+          <div class="filters-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-refresh">Refresh</button>
+            <button type="button" class="btn btn-primary btn-sm hidden" id="btn-mark-all">Mark All Read</button>
+          </div>
+        </div>
+        <div class="card" id="notifications-list">
+          <div class="spinner-center"><div class="spinner"></div> Loading notifications...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

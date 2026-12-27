@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Settings — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-body">
+        <div id="settings-banner" class="alert info hidden" style="margin-bottom:20px;"></div>
+
+        <div class="toolbar">
+          <div class="filters-row" id="settings-tabs">
+            <button type="button" class="btn btn-primary btn-sm" data-cat="ALL">All Settings</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-cat="GENERAL">General</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-cat="SLA">SLA &amp; Tickets</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-cat="NOTIFICATIONS">Notifications</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-cat="SECURITY">Security</button>
+          </div>
+          <div class="actions-cell">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reload-settings">Reset</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-settings">Save Settings</button>
+          </div>
+        </div>
+
+        <div id="settings-wrap">
+          <div class="spinner-center"><div class="spinner"></div> Loading system settings...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=2"></script>
+  <script src="js/validation.js?v=2"></script>
+  <script src="js/layout.js?v=3"></script>
+  <script src="js/settings.js?v=1"></script>
+</body>
+</html>

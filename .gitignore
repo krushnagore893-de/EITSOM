@@ -1,0 +1,28 @@
+# Java compiled output
+build/classes/
+dist/
+*.class
+*.war
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/.vite/
+
+# Local environment / secrets
+.env
+*.local
+db.local.properties
+
+# OS / IDE temp files
+.DS_Store
+Thumbs.db
+
+
+# Database credentials
+**/db.properties
+
+# Backup files
+_backups/
+
+# Generated build files
+/build/

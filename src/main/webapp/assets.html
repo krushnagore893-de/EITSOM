@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Assets — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-body">
+        <div class="toolbar">
+          <form class="filters-row" id="asset-filter-form" style="flex:1;">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="input" id="filter-search" placeholder="Search tag, name, serial, model..." />
+            </div>
+            <select class="select inline" id="filter-type">
+              <option value="ALL">All Types</option>
+              <option value="LAPTOP">Laptop</option>
+              <option value="DESKTOP">Desktop</option>
+              <option value="MONITOR">Monitor</option>
+              <option value="KEYBOARD">Keyboard</option>
+              <option value="MOUSE">Mouse</option>
+              <option value="PRINTER">Printer</option>
+              <option value="SERVER">Server</option>
+              <option value="NETWORK">Network</option>
+              <option value="MOBILE">Mobile</option>
+              <option value="LICENSE">License</option>
+              <option value="PERIPHERAL">Peripheral</option>
+            </select>
+            <select class="select inline" id="filter-status">
+              <option value="ALL">All Statuses</option>
+              <option value="IN_STOCK">In Stock</option>
+              <option value="ASSIGNED">Assigned</option>
+              <option value="MAINTENANCE">Maintenance</option>
+              <option value="RETIRED">Retired</option>
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+          </form>
+          <button type="button" class="btn btn-primary hidden" id="btn-new-asset">+ Add Asset</button>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap" id="assets-table-wrap">
+            <div class="spinner-center"><div class="spinner"></div> Loading assets...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=2"></script>
+  <script src="js/validation.js?v=2"></script>
+  <script src="js/layout.js?v=2"></script>
+  <script src="js/assets.js?v=2"></script>
+</body>
+</html>

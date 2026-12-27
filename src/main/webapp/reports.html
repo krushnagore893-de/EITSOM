@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Analytics — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="content-body">
+        <div class="toolbar">
+          <span style="color:var(--text-secondary);font-size:13.5px;">Executive IT Service Desk, Asset Inventory &amp; Technician Performance Reports.</span>
+          <div class="filters-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-csv-dept">Export Dept CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-csv-tech">Export Tech CSV</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-refresh">Refresh</button>
+          </div>
+        </div>
+
+        <div id="report-kpis" class="kpi-grid"></div>
+
+        <div class="grid-dashboard-top">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Assets by Type</h3></div>
+            <div class="card-body" id="chart-assets-type"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Overall SLA Compliance</h3></div>
+            <div class="card-body" id="report-sla-summary" style="display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:16px;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header"><h3 class="card-title">Department-wise Service &amp; Asset Report</h3></div>
+          <div class="table-wrap" id="dept-report-wrap">
+            <div class="spinner-center"><div class="spinner"></div> Generating reports...</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header"><h3 class="card-title">Technician Performance Report</h3></div>
+          <div class="table-wrap" id="tech-report-wrap"></div>
+        </div>
+
+        <div class="card hidden" id="warranty-card">
+          <div class="card-header"><h3 class="card-title">Upcoming Warranty Expirations (Next 180 Days)</h3></div>
+          <div class="table-wrap" id="warranty-report-wrap"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

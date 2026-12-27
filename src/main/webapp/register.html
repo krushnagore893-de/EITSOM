@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — EITSOM</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body data-initial-mode="register">
+  <div class="auth-page">
+    <div class="auth-hero">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand-mark">EI</div>
+        <div>
+          <div style="font-weight:800;font-size:18px;letter-spacing:0.03em;">EITSOM</div>
+          <div style="font-size:12px;color:#93b4f0;" id="hero-portal-subtitle">Enterprise IT Service Management</div>
+        </div>
+      </div>
+
+      <div>
+        <h2>Join the Enterprise Service Desk.</h2>
+        <p>
+          Create your employee requester account to submit incidents, request IT services,
+          track SLA progress, view assigned devices, and browse the knowledge base.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature-item">
+            <strong>Submit Tickets</strong>
+            <span>Incidents, service requests &amp; device issues</span>
+          </div>
+          <div class="auth-feature-item">
+            <strong>Track SLA Status</strong>
+            <span>Live updates and technician replies</span>
+          </div>
+          <div class="auth-feature-item">
+            <strong>My Assets</strong>
+            <span>View assigned laptops, monitors &amp; peripherals</span>
+          </div>
+          <div class="auth-feature-item">
+            <strong>Self-Service KB</strong>
+            <span>Instant troubleshooting guides &amp; SOPs</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:#7c93bd;">
+        HTML &bull; CSS &bull; JavaScript &bull; Java Servlets &bull; JDBC &bull; MySQL 8.0 &bull; Apache Tomcat 10.1
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1 id="auth-title">Create Employee Account</h1>
+          <p id="auth-subtitle">Self-service registration creates an Employee requester account.</p>
+        </div>
+
+        <div id="db-offline-alert" class="alert error hidden">
+          Backend database is currently unreachable. Start MySQL, verify
+          <span class="mono">db.properties</span>, and ensure <span class="mono">eitsom_db</span> is created.
+        </div>
+
+        <div id="auth-alert" class="alert error hidden"></div>
+
+        <form id="auth-form" novalidate>
+          <div class="form-group" id="group-full-name">
+            <label class="form-label" for="input-fullName">Full Name *</label>
+            <input class="input" id="input-fullName" name="fullName" type="text" placeholder="e.g., Rohan Deshmukh" autocomplete="name" />
+            <div class="field-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-email">Work Email *</label>
+            <input class="input" id="input-email" name="email" type="email" placeholder="name@eitsom.com" autocomplete="email" />
+            <div class="field-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-password">Password *</label>
+            <input class="input" id="input-password" name="password" type="password" placeholder="Minimum 8 characters" autocomplete="new-password" />
+            <div class="field-error"></div>
+          </div>
+
+          <div class="form-grid" id="group-register-extra">
+            <div class="form-group">
+              <label class="form-label" for="input-jobTitle">Job Title</label>
+              <input class="input" id="input-jobTitle" name="jobTitle" type="text" placeholder="Analyst" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-phone">Phone</label>
+              <input class="input" id="input-phone" name="phone" type="text" placeholder="+91-98..." />
+            </div>
+          </div>
+
+          <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-full" style="margin-top:4px;">
+            Create Account
+          </button>
+        </form>
+
+        <div class="demo-section hidden" id="demo-section">
+          <div class="demo-title">Quick-fill Seeded Demo Credentials</div>
+          <div class="demo-pills">
+            <button type="button" class="demo-pill" data-demo-email="admin@eitsom.com" data-demo-password="Admin@123">Admin</button>
+            <button type="button" class="demo-pill" data-demo-email="agent@eitsom.com" data-demo-password="Agent@123">Technician</button>
+            <button type="button" class="demo-pill" data-demo-email="user@eitsom.com" data-demo-password="User@123">Employee</button>
+          </div>
+        </div>
+
+        <div class="auth-switch" id="auth-switch-wrap">
+          <span id="auth-switch-text">Already have an account?</span>
+          <button type="button" id="btn-auth-toggle" class="btn btn-ghost btn-sm" style="color:var(--primary);font-weight:600;padding:2px 4px;">
+            Sign in
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
